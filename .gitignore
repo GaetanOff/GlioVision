@@ -32,3 +32,27 @@ out/
 # Logs
 *.log
 npm-debug.log*
+
+# GlioVision — data, model artifacts, and runtime outputs
+data/raw/
+data/processed/
+outputs/
+*.pth
+*.ckpt
+*.nii
+*.nii.gz
+!tests/**/*.nii.gz
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Kaggle credentials
+kaggle.json
+
+# mypy cache
+.mypy_cache/
+.ruff_cache/
+
+# pytest cache
+.pytest_cache/
