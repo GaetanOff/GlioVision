@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  train:
+    build: .
+    image: gliovision:latest
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - KAGGLE_USERNAME=${KAGGLE_USERNAME:-}
+      - KAGGLE_KEY=${KAGGLE_KEY:-}
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    command: >
+      python src/training/train.py --config configs/config.yaml
+
+  app:
+    build: .
+    image: gliovision:latest
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    command: >
+      streamlit run app.py --server.port=8501 --server.address=0.0.0.0
